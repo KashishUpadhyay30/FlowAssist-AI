@@ -10,3 +10,5 @@ frontend/dist/
 .vscode/
 *.mv.db
 *.trace.db
+
+INTERVIEW.md
