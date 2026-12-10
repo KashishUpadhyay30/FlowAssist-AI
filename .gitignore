@@ -1,0 +1,12 @@
+backend/target/
+backend/data/
+frontend/node_modules/
+frontend/dist/
+.env
+.env.*
+!.env.example
+*.log
+.idea/
+.vscode/
+*.mv.db
+*.trace.db
