@@ -1,0 +1,8 @@
+FIN-REFUND	Duplicate payment and refund	Finance must verify duplicate charges against transaction records. Refunds, reimbursements and billing adjustments require human approval before any action.
+FIN-INVOICE	Invoice dispute	Finance reviews incorrect invoice amounts, unexpected subscription fees and payment discrepancies. Verify receipts and billing records; changes require human approval.
+ACC-RESET	Password and account recovery	For forgotten passwords, login failures or locked accounts, direct users to the verified self-service password reset process. Never collect passwords or OTPs.
+ACC-SECURITY	Account security incident	Report suspected compromised accounts, unauthorized access and security breaches to IT security. Preserve relevant evidence and require human review.
+TEC-OUTAGE	Service outage and incident escalation	If the application or service is down for many users, collect impact details and escalate critical outages to an authorized engineering operator. Human review is required.
+TEC-BUG	Application error investigation	For a software crash, bug, slow application or error message, collect reproduction steps, logs and affected version. Route to engineering for investigation.
+GEN-REQUEST	General support requests	Assign general questions and support requests to a representative. Respond only with verified information and request clarification when details are missing.
+GEN-PRIVACY	Personal data and account deletion	Requests to delete an account or remove personal data must be verified and reviewed by an authorized privacy representative. Do not perform deletion automatically.

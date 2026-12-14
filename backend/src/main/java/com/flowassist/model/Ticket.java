@@ -23,6 +23,13 @@ public class Ticket {
     @Column(length=1000) private String policy;
     @Column(length=1000) private String recommendation;
     private String processingMode;
+    private String retrievalMode;
+    private String draftMode;
+    @Column(length=1600) private String evidenceDraft;
+    @ElementCollection(fetch=FetchType.EAGER)
+    @CollectionTable(name="ticket_policy_evidence",joinColumns=@JoinColumn(name="ticket_id"))
+    @OrderColumn(name="source_order")
+    private List<PolicyEvidence> evidence = new ArrayList<>();
     private Long latencyMs;
     private Instant createdAt = Instant.now();
     @ElementCollection(fetch=FetchType.EAGER)
@@ -39,6 +46,16 @@ public class Ticket {
         log("Routed to "+department+"; policy "+policyId+"; "+mode+"; "+latencyMs+" ms");
         log(approval?"Approval required by backend guardrail":"Assigned for review; no external action executed");
     }
+    public void recordEvidence(String mode,List<PolicyEvidence> sources,String draftMode,String draft) {
+        this.retrievalMode=mode; this.evidence.clear();this.evidence.addAll(sources);
+        this.draftMode=draftMode;this.evidenceDraft=draft;
+        log("Policy retrieval: "+mode+"; sources: "+sources.stream().map(PolicyEvidence::getSourceId).toList());
+        log("Evidence draft: "+draftMode+"; advisory only");
+    }
+    public String getRetrievalMode(){return retrievalMode;}
+    public String getDraftMode(){return draftMode;}
+    public String getEvidenceDraft(){return evidenceDraft;}
+    public List<PolicyEvidence> getEvidence(){return List.copyOf(evidence);}
     public void setStatus(Status status) { this.status=status; log("Status changed to "+status); }
     public Long getId(){return id;} public String getTitle(){return title;} public String getDescription(){return description;}
     public Category getCategory(){return category;} public Priority getPriority(){return priority;} public Status getStatus(){return status;}

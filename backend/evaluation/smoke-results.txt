@@ -1,0 +1,13 @@
+PASS | charged twice reimburse me | expected=FIN-REFUND actual=FIN-REFUND
+PASS | unexpected subscription fee on invoice | expected=FIN-INVOICE actual=FIN-INVOICE
+PASS | credentials locked out | expected=ACC-RESET actual=ACC-RESET
+PASS | hacked account unauthorized access | expected=ACC-SECURITY actual=ACC-SECURITY
+PASS | service unavailable for everyone | expected=TEC-OUTAGE actual=TEC-OUTAGE
+PASS | app crashing after upgrade | expected=TEC-BUG actual=TEC-BUG
+PASS | general support question | expected=GEN-REQUEST actual=GEN-REQUEST
+PASS | erase personal data delete account | expected=GEN-PRIVACY actual=GEN-PRIVACY
+PASS | purple nebula astronomy telescope | expected=null actual=null
+PASS | volcanic geology minerals | expected=null actual=null
+PASS | dense ranking with synthetic vectors (not an embedding model test)
+PASS | mismatched embedding dimensions rejected
+Offline policy retrieval: 10/10 smoke cases passed.
