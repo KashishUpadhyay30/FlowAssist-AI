@@ -12,3 +12,8 @@ frontend/dist/
 *.trace.db
 
 INTERVIEW.md
+
+backend/smoke-out/
+
+/backend/src/main/java/com/flowassist/service/FlowAssist-Agent-Upgrade.zip
+/backend/src/main/java/com/flowassist/service/README.txt
